@@ -1,0 +1,210 @@
+:root {
+  --padding-format: 5px 15px;
+  --maring-bottom-15: 15px;
+  --font-size-30: 30px;
+  --main-color: #323232;
+  --clr-light-gray: #d5cece;
+  --clr-white: #ffffff;
+  --button_radius: 0.75em;
+  --button_outline_color: #000000;
+}
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-size: 0.875rem;
+  line-height: 1.5rem;
+  font-family: "Courier New", Courier, monospace;
+}
+
+.section-center {
+  width: 100vw;
+  max-width: 35rem;
+  margin: 0 auto;
+}
+#task-container {
+  background-color: var(--clr-white);
+  padding: 2rem 1.5rem 1rem;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  border-radius: 19px 19px 7px 7px;
+}
+.alert {
+  margin-bottom: 1rem;
+  padding: 10px 50px;
+  height: 2.55rem;
+  display: grid;
+  align-items: center;
+  text-align: center;
+  font-size: 0.7rem;
+  border-radius: var(--button_radius);
+  text-transform: capitalize;
+}
+.alert-danger {
+  color: #763138;
+  background-color: #ef665b;
+}
+
+.alert-sucess {
+  color: #155724;
+  background-color: lightgreen;
+}
+
+.head,
+.title {
+  width: 100%;
+  height: 40%;
+  font-size: var(--font-size-30);
+  font-weight: 700;
+  color: #63656b;
+}
+
+.head {
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+}
+
+.line-through {
+  text-decoration: line-through;
+}
+
+.form-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+}
+
+.input-field {
+  width: 80%;
+  height: 40px;
+  padding: 0 0 0 12px;
+  border-radius: 5px;
+  outline: none;
+  border: 1px solid var(--clr-light-gray);
+  filter: drop-shadow(0px 1px 0px #efefef)
+    drop-shadow(0px 1px 0.5px rgba(239, 239, 239, 0.5));
+  transition: all 0.3s cubic-bezier(0.15, 0.83, 0.66, 1);
+}
+.input-field:focus {
+  background-color: transparent;
+  border: 2px solid var(--main-color);
+}
+
+.btn-submit,
+.btn-clear {
+  padding: 10px 20px;
+  background-color: var(--clr-white);
+  color: var(--main-color);
+  border-radius: var(--button_radius);
+  border: 2px solid var(--button_outline_color);
+  font-weight: bold;
+  font-size: 11px;
+  text-transform: uppercase;
+  transform: translateY(-0.2em);
+  transition: transform 0.1s ease;
+  cursor: pointer;
+}
+
+.btn-submit:hover,
+.btn-clear:hover {
+  transform: translateY(-0.33em);
+  box-shadow: 4px 4px var(--main-color);
+}
+
+.list-container {
+  display: flex;
+  flex-direction: column;
+  margin-top: 2rem;
+  padding: 2rem 1.5rem;
+  transition: all 0.1s ease-in-out;
+  outline: none;
+  visibility: hidden;
+}
+
+.show-container {
+  visibility: visible;
+}
+
+.list-item {
+  display: flex;
+  margin-bottom: 1rem;
+}
+.input-checkbox {
+  width: 2rem;
+  height: 2rem;
+  margin-right: 5px;
+  accent-color: #34495e;
+}
+
+.btn-container {
+  display: flex;
+  align-items: center;
+}
+.edit-btn,
+.delete-btn {
+  background-color: transparent;
+  border: none;
+  outline: none;
+  cursor: pointer;
+  font-size: 20px;
+  margin: 0 10px;
+  color: var(--main-color);
+}
+
+@media screen and (min-width: 550px) {
+  .section-center {
+    max-width: 50rem;
+    margin: 0 auto;
+    margin-top: 8rem;
+  }
+
+  .input-field {
+    width: 60%;
+  }
+  .input-field:focus {
+    box-shadow: 4px 4px var(--main-color);
+    border: 1px solid transparent;
+  }
+  .btn-submit,
+  .btn-clear {
+    padding: 12px 40px;
+  }
+
+  .list-items {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .list-item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--padding-format);
+    margin-bottom: 2rem;
+  }
+
+  .input-checkbox {
+    margin-right: 13px;
+    margin-bottom: var(--maring-bottom-15);
+    width: 30px;
+    height: 30px;
+    position: relative;
+    top: 0;
+    left: 0;
+    border: 2px solid var(--main-color);
+    border-radius: 5px;
+    box-shadow: 4px 4px var(--main-color);
+    background-color: var(--clr-light-gray);
+    transition: all 0.3s;
+    cursor: pointer;
+  }
+
+  .edit-btn:hover,
+  .delete-btn:hover {
+    color: var(--clr-light-gray);
+  }
+}
