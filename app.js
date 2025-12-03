@@ -2,19 +2,32 @@ const alert = document.querySelector(".alert");
 const form = document.querySelector(".form-task");
 const task = document.getElementById("task");
 const submitBtn = document.querySelector(".btn-submit");
+// task list
 const container = document.querySelector(".list-container");
+// list
 const list = document.querySelector(".list-items");
+// Button Clear
 const clearBtn = document.querySelector(".btn-clear");
+
+// tabs
+const tabContainer = document.querySelector(".tabs-container");
 
 // edite option
 let editElement;
 let editID;
 let editFlag = false;
+// Gobal
+let allItems = [];
 
 form.addEventListener("submit", addItems);
 clearBtn.addEventListener("click", clearItems);
 
-window.addEventListener("DOMContentLoaded", setupItems);
+window.addEventListener("DOMContentLoaded", function () {
+  allItems = getLocalStorage();
+  displayTabs();
+  // setupItems();
+  filterItems("all");
+});
 
 function addItems(e) {
   e.preventDefault();
@@ -28,17 +41,17 @@ function addItems(e) {
     createListItem(id, value);
     displayAlert("item added to the list", "sucess");
 
-    container.classList.add("show-container");
     // set local storage
     addItemToLocalStorage(id, value);
-
     setBackToDefault();
+    filterItems(getCurrentTabId());
   } else if (value && editFlag) {
     editElement.innerHTML = value;
     displayAlert("value changed", "sucess");
 
     editLocalStorage(editID, value);
     setBackToDefault();
+    filterItems(getCurrentTabId());
   } else {
     displayAlert("please enter value", "danger");
   }
@@ -66,6 +79,8 @@ function clearItems() {
   container.classList.remove("show-container");
   setBackToDefault();
   localStorage.removeItem("task");
+  allItems = [];
+  filterItems(getCurrentTabId());
 }
 
 function deleteItem(e) {
@@ -81,6 +96,7 @@ function deleteItem(e) {
   displayAlert("items remove", "danger");
   setBackToDefault();
   removeFromLocalStorage(id);
+  filterItems(getCurrentTabId());
 }
 
 function editItem(e) {
@@ -106,6 +122,7 @@ function checkedItem(e) {
     text.classList.remove("line-through");
   }
   checkedLocalStorage(id, checked);
+  filterItems(getCurrentTabId());
 }
 // **** set back to default ****
 function setBackToDefault() {
@@ -118,43 +135,38 @@ function setBackToDefault() {
 // **** Local Storage ****
 function addItemToLocalStorage(id, value) {
   const task = { id, value, isCompleted: false };
-  let items = getLocalStorage();
-  items.push(task);
-  localStorage.setItem("task", JSON.stringify(items));
+
+  allItems.push(task);
+  localStorage.setItem("task", JSON.stringify(allItems));
 }
 
 function removeFromLocalStorage(id) {
-  let items = getLocalStorage();
-
-  items = items.filter(function (item) {
+  allItems = allItems.filter(function (item) {
     if (item.id !== id) {
       return item;
     }
   });
 
-  localStorage.setItem("task", JSON.stringify(items));
+  localStorage.setItem("task", JSON.stringify(allItems));
 }
 
 function editLocalStorage(id, value) {
-  let items = getLocalStorage();
-
-  items = items.map(function (item) {
+  allItems = allItems.map(function (item) {
     if (item.id === id) {
       item.value = value;
     }
     return item;
   });
-  localStorage.setItem("task", JSON.stringify(items));
+  localStorage.setItem("task", JSON.stringify(allItems));
 }
 // set checked to localstorage
 function checkedLocalStorage(id, checked) {
-  let items = getLocalStorage();
-  items.forEach(function (item) {
+  allItems.forEach(function (item) {
     if (item.id === id) {
       item.isCompleted = checked;
     }
   });
-  localStorage.setItem("task", JSON.stringify(items));
+  localStorage.setItem("task", JSON.stringify(allItems));
 }
 
 function getLocalStorage() {
@@ -165,12 +177,10 @@ function getLocalStorage() {
 
 // setup items
 function setupItems() {
-  let items = getLocalStorage();
-
-  if (items.length > 0) {
-    items.forEach(function (item) {
-      createListItem(item.id, item.value, item.isCompleted);
-    });
+  if (allItems.length > 0) {
+    // items.forEach(function (item) {
+    //   createListItem(item.id, item.value, item.isCompleted);
+    // });
     container.classList.add("show-container");
   }
 }
@@ -185,7 +195,7 @@ function createListItem(id, value, isChecked = false) {
      <input type="checkbox" class="input-checkbox" ${
        isChecked ? "checked" : ""
      } />
-            <p class="title">${value}</p>
+            <p class="title ${isChecked ? "line-through" : ""}">${value}</p>
             <div class="btn-container">
               <button type="button" class="edit-btn">
                 <i class="fa-solid fa-arrow-rotate-right"></i>
@@ -204,4 +214,74 @@ function createListItem(id, value, isChecked = false) {
 
   // append child
   list.appendChild(element);
+}
+
+// tab buttons
+function displayTabs() {
+  const categories = ["all", "active", "complete"];
+
+  const categoryBtn = categories
+    .map(function (category, index) {
+      const activeClass = index === 0 ? "active" : " ";
+      return ` <button class="btn-tab ${activeClass}" data-id=${category}>${category}</button>`;
+    })
+    .join(" ");
+
+  tabContainer.innerHTML = categoryBtn;
+
+  const tabBtn = tabContainer.querySelectorAll(".btn-tab");
+
+  tabBtn.forEach(function (button) {
+    button.addEventListener("click", function (e) {
+      const categoryId = e.currentTarget.dataset.id;
+      setActiveButton(e.currentTarget);
+
+      filterItems(categoryId);
+    });
+  });
+}
+
+function setActiveButton(clickButton) {
+  const allButtons = document.querySelectorAll(".btn-tab");
+
+  allButtons.forEach(function (button) {
+    button.classList.remove("active");
+  });
+
+  clickButton.classList.add("active");
+}
+
+function filterItems(category) {
+  let filtedList = [];
+
+  if (category === "all") {
+    filtedList = allItems;
+  } else if (category === "active") {
+    filtedList = allItems.filter(function (item) {
+      return item.isCompleted === false;
+    });
+  } else if (category === "complete") {
+    filtedList = allItems.filter(function (item) {
+      return item.isCompleted === true;
+    });
+  }
+
+  displayList(filtedList);
+}
+
+function displayList(filtedList) {
+  list.innerHTML = "";
+  if (filtedList.length > 0) {
+    filtedList.forEach(function (item) {
+      createListItem(item.id, item.value, item.isCompleted);
+    });
+    container.classList.add("show-container");
+  } else {
+    list.innerHTML = `<p class="list-item">ไม่มีรายการในหมวดหมู่นี้</p>`;
+  }
+}
+
+function getCurrentTabId() {
+  const activeBtn = tabContainer.querySelector(".btn-tab.active");
+  return activeBtn ? activeBtn.dataset.id : "all";
 }

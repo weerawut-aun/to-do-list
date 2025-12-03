@@ -3,10 +3,11 @@
   --maring-bottom-15: 15px;
   --font-size-30: 30px;
   --main-color: #323232;
-  --clr-light-gray: #d5cece;
+  --clr-light-gray: hsl(0, 8%, 82%);
   --clr-white: #ffffff;
   --button_radius: 0.75em;
   --button_outline_color: #000000;
+  --filter-active: #675e5e;
 }
 * {
   padding: 0;
@@ -155,6 +156,29 @@ body {
   color: var(--main-color);
 }
 
+.tabs-container {
+  display: flex;
+  align-items: center;
+}
+
+.btn-tab {
+  padding: 0.5rem 2rem;
+  background: var(--main-color);
+  color: var(--clr-white);
+  border-radius: 3px 3px 0px 0px;
+  box-shadow: 0 0.5rem 0.8rem var(--main-color);
+  border: none;
+  margin: 0px 5px;
+  margin-bottom: 2rem;
+  cursor: pointer;
+}
+
+.btn-tab.active {
+  background: #fffffff6;
+  color: var(--main-color);
+  border-top: 3px solid var(--main-color);
+}
+
 @media screen and (min-width: 550px) {
   .section-center {
     max-width: 50rem;
@@ -205,6 +229,9 @@ body {
 
   .edit-btn:hover,
   .delete-btn:hover {
+    color: var(--clr-light-gray);
+  }
+  .btn-tab:hover {
     color: var(--clr-light-gray);
   }
 }
